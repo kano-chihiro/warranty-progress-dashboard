@@ -55,6 +55,9 @@
             --color-blue: #2D5A7B;
             --color-blue-light: rgba(45, 90, 123, 0.12);
             --color-blue-mid: rgba(45, 90, 123, 0.25);
+            /* 安心サポート Total10 / Total30 用（既存のアースカラーに合わせた金・梅） */
+            --color-gold: #C4A35A;
+            --color-plum: #8C4A5C;
 
             /* Legacy mapping for compatibility */
             --bg-primary: var(--nk-bg-white);
@@ -280,22 +283,23 @@
 
         .data-table th:first-child {
             border-radius: var(--radius-sm) 0 0 0;
-            width: 20%;
+            /* 「└ Total10 4,000円」まで省略せず収まる幅 */
+            width: 30%;
         }
 
         .data-table th:nth-child(2),
         .data-table th:nth-child(3) {
-            width: 14%;
+            width: 13%;
         }
 
         .data-table th:nth-child(4),
         .data-table th:nth-child(5) {
-            width: 16%;
+            width: 14%;
         }
 
         .data-table th:last-child {
             border-radius: 0 var(--radius-sm) 0 0;
-            width: 20%;
+            width: 16%;
             text-align: center;
         }
 
@@ -407,6 +411,24 @@
             text-align: center;
             font-size: 0.7rem;
             font-weight: 600;
+        }
+
+        /* 安心サポートの内訳行（└ 従来 / Total10 / Total30）。実績件数と粗利だけが種類で違う */
+        .data-table tbody tr.sub-row td:first-child {
+            padding-left: 22px;
+        }
+
+        .data-table tbody tr.sub-row input {
+            color: var(--text-tertiary);
+            font-size: 0.78rem;
+        }
+
+        .data-table tbody tr.sub-row td:first-child input {
+            text-overflow: ellipsis;
+        }
+
+        .data-table tbody tr.sub-row .unit-display {
+            color: var(--text-tertiary);
         }
 
         /* Cell with unit */
@@ -1050,7 +1072,8 @@
 
         .budget-breakdown {
             display: flex;
-            gap: 12px;
+            flex-wrap: wrap;
+            gap: 6px 12px;
         }
 
         .budget-breakdown-item {
@@ -1075,6 +1098,14 @@
 
         .budget-breakdown-dot.used {
             background: var(--color-blue);
+        }
+
+        .budget-breakdown-dot.supportT10 {
+            background: var(--color-gold);
+        }
+
+        .budget-breakdown-dot.supportT30 {
+            background: var(--color-plum);
         }
 
         .edit-mode .budget-progress-container {
@@ -3885,11 +3916,12 @@
                                     </td>
                                     <td class="achievement"><span class="achievement-icon"></span></td>
                                 </tr>
-                                <tr data-row="support" data-color="red">
-                                    <td><input type="text" value="安心サポート" data-field="name" class="locked" /></td>
+                                <!-- 安心サポート: 目標件数・目標添付率は3種共通。内訳は実績件数と粗利だけ分ける -->
+                                <tr data-row="supportTotal" data-parent="true" data-color="red" data-denom="warranty">
+                                    <td><input type="text" value="安心サポート" data-field="name" readonly /></td>
                                     <td>
                                         <div class="cell-with-unit">
-                                            <input type="number" value="10" data-field="actual" />
+                                            <input type="number" value="10" data-field="actual" readonly />
                                             <span class="unit-display">件</span>
                                         </div>
                                     </td>
@@ -3906,6 +3938,45 @@
                                             <span class="percent-suffix" aria-hidden="true">%</span>
                                         </div>
                                     </td>
+                                    <td class="achievement"><span class="achievement-icon"></span></td>
+                                </tr>
+                                <tr data-row="support" data-child="supportTotal" class="sub-row" data-color="red" data-denom="warranty">
+                                    <td><input type="text" value="└ 従来 3,000円" data-field="name" readonly /></td>
+                                    <td>
+                                        <div class="cell-with-unit">
+                                            <input type="number" value="10" data-field="actual" />
+                                            <span class="unit-display">件</span>
+                                        </div>
+                                    </td>
+                                    <td><input type="text" value="-" data-field="target" readonly /></td>
+                                    <td><input type="text" value="-" data-field="actualRate" readonly /></td>
+                                    <td><input type="text" value="-" data-field="targetRate" readonly /></td>
+                                    <td class="achievement"><span class="achievement-icon"></span></td>
+                                </tr>
+                                <tr data-row="supportTotal10" data-child="supportTotal" class="sub-row" data-color="gold" data-denom="warranty">
+                                    <td><input type="text" value="└ Total10 4,000円" data-field="name" readonly /></td>
+                                    <td>
+                                        <div class="cell-with-unit">
+                                            <input type="number" value="0" data-field="actual" />
+                                            <span class="unit-display">件</span>
+                                        </div>
+                                    </td>
+                                    <td><input type="text" value="-" data-field="target" readonly /></td>
+                                    <td><input type="text" value="-" data-field="actualRate" readonly /></td>
+                                    <td><input type="text" value="-" data-field="targetRate" readonly /></td>
+                                    <td class="achievement"><span class="achievement-icon"></span></td>
+                                </tr>
+                                <tr data-row="supportTotal30" data-child="supportTotal" class="sub-row" data-color="plum" data-denom="warranty">
+                                    <td><input type="text" value="└ Total30 5,000円" data-field="name" readonly /></td>
+                                    <td>
+                                        <div class="cell-with-unit">
+                                            <input type="number" value="0" data-field="actual" />
+                                            <span class="unit-display">件</span>
+                                        </div>
+                                    </td>
+                                    <td><input type="text" value="-" data-field="target" readonly /></td>
+                                    <td><input type="text" value="-" data-field="actualRate" readonly /></td>
+                                    <td><input type="text" value="-" data-field="targetRate" readonly /></td>
                                     <td class="achievement"><span class="achievement-icon"></span></td>
                                 </tr>
                             </tbody>
@@ -4022,7 +4093,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="progress-item" data-target="support">
+                            <div class="progress-item" data-target="supportTotal">
                                 <div class="progress-label">
                                     <span class="progress-name">安心サポート</span>
                                     <span class="progress-status" id="progressSupport">あと2件</span>
@@ -4082,6 +4153,14 @@
                                     <div class="budget-breakdown-item">
                                         <div class="budget-breakdown-dot support"></div>
                                         <span id="budgetSupportDetail">安心サポ: ¥0</span>
+                                    </div>
+                                    <div class="budget-breakdown-item">
+                                        <div class="budget-breakdown-dot supportT10"></div>
+                                        <span id="budgetSupportT10Detail">Total10: ¥0</span>
+                                    </div>
+                                    <div class="budget-breakdown-item">
+                                        <div class="budget-breakdown-dot supportT30"></div>
+                                        <span id="budgetSupportT30Detail">Total30: ¥0</span>
                                     </div>
                                     <div class="budget-breakdown-item">
                                         <div class="budget-breakdown-dot used"></div>
@@ -4748,6 +4827,59 @@
             usedHardware: '#9A6F4E'
         };
 
+        /**
+         * カメラ安心サポート 3種類。
+         * 目標件数・目標添付率は3種で共通（table1 の data-row="supportTotal" が持つ）。
+         * 種類ごとに違うのは実績件数と1件あたりの粗利だけ。
+         * key: table1 の data-row / 保存キー（従来プランは互換のため 'support' のまま）
+         * suffix: 予算内訳の DOM id 接尾辞（budgetXxxDetail）
+         * barColor / barColorSoft: 進捗バー1本の中でこの種の実績が占める帯の色
+         */
+        const SUPPORT_PLANS = [
+            { key: 'support',        suffix: 'Support',    shortName: '安心サポ', unitPrice: 3000, barColor: '#C15F3C', barColorSoft: 'rgba(193, 95, 60, 0.25)' },
+            { key: 'supportTotal10', suffix: 'SupportT10', shortName: 'Total10',  unitPrice: 4000, barColor: '#C4A35A', barColorSoft: 'rgba(196, 163, 90, 0.25)' },
+            { key: 'supportTotal30', suffix: 'SupportT30', shortName: 'Total30',  unitPrice: 5000, barColor: '#8C4A5C', barColorSoft: 'rgba(140, 74, 92, 0.25)' }
+        ];
+
+        // 3種をまとめて見る行のキー。目標件数・目標添付率・達成判定はこの行が持つ
+        const SUPPORT_TOTAL_KEY = 'supportTotal';
+
+        // 安心サポートの目標金額は、共通の目標件数 × 従来の粗利（3,000円）を基準額として置く。
+        // Total10 / Total30 に上がった分は実績金額だけが増える（上振れとして見える）
+        const SUPPORT_BUDGET_UNIT_PRICE = 3000;
+
+        /** 安心サポート3種の実績件数を [従来, Total10, Total30] で返す */
+        function supportActualCounts(data) {
+            return SUPPORT_PLANS.map(plan => (data.table1[plan.key] || {}).actual || 0);
+        }
+
+        /**
+         * 進捗バー1本ぶんの背景。長さは目標に対する進みで、色は実績件数の内訳で決まる。
+         * 件数0の種は帯に出さない。1種だけなら既存どおり淡色→濃色のグラデーション。
+         */
+        function supportBarGradient(counts) {
+            const shown = SUPPORT_PLANS
+                .map((plan, i) => ({ plan: plan, count: counts[i] || 0 }))
+                .filter(seg => seg.count > 0);
+
+            if (shown.length === 0) return '';
+            if (shown.length === 1) {
+                return `linear-gradient(90deg, ${shown[0].plan.barColorSoft}, ${shown[0].plan.barColor})`;
+            }
+
+            // 各種の色をその持ち分の中央に置き、間を CSS に補間させて境目をぼかす
+            const total = shown.reduce((sum, seg) => sum + seg.count, 0);
+            const stops = [`${shown[0].plan.barColorSoft} 0%`];
+            let cursor = 0;
+            shown.forEach(seg => {
+                const share = (seg.count / total) * 100;
+                stops.push(`${seg.plan.barColor} ${(cursor + share / 2).toFixed(1)}%`);
+                cursor += share;
+            });
+            stops.push(`${shown[shown.length - 1].plan.barColor} 100%`);
+            return `linear-gradient(90deg, ${stops.join(', ')})`;
+        }
+
         /** 保存済みの目標添付率（"40%" / "40" / 40）を数値に統一 */
         function parseTargetRateStored(val) {
             return parseFloat(String(val == null ? '' : val).replace(/%/g, '').trim()) || 0;
@@ -5057,7 +5189,7 @@
             const baseRow = table.querySelector(`tr[data-row="${baseRowKey}"]`);
             const baseActual = parseInt(baseRow.querySelector('input[data-field="actual"]').value) || 0;
 
-            // 5年間保証の件数を取得（安心サポートの母数として使用）
+            // 5年間保証の件数を取得（安心サポート3種の母数として使用）
             let warrantyActual = 0;
             if (tableId === 'table1') {
                 const warrantyRow = table.querySelector('tr[data-row="warranty"]');
@@ -5065,6 +5197,20 @@
                     warrantyActual = parseInt(warrantyRow.querySelector('input[data-field="actual"]').value) || 0;
                 }
             }
+
+            // 親行の自動集計: data-parent="true" の行に data-child の実績件数の合計を入れる
+            table.querySelectorAll('tbody tr[data-parent="true"]').forEach(parentRow => {
+                const parentKey = parentRow.dataset.row;
+                const parentActual = parentRow.querySelector('input[data-field="actual"]');
+                if (!parentKey || !parentActual) return;
+
+                let sum = 0;
+                table.querySelectorAll(`tbody tr[data-child="${parentKey}"]`).forEach(childRow => {
+                    const childActual = childRow.querySelector('input[data-field="actual"]');
+                    if (childActual) sum += parseInt(childActual.value) || 0;
+                });
+                parentActual.value = sum;
+            });
 
             table.querySelectorAll('tbody tr').forEach(row => {
                 const isBase = row.querySelector('input[data-base="true"]');
@@ -5076,16 +5222,12 @@
                 const targetRateInput = row.querySelector('input[data-field="targetRate"]');
                 const achievementIcon = row.querySelector('.achievement-icon');
                 const rowColor = row.dataset.color || 'green';
-                const rowKey = row.dataset.row;
 
                 const actual = parseInt(actualInput.value) || 0;
                 const target = parseInt(targetInput.value) || 0;
 
-                // 安心サポートは5年間保証獲得件数を母数とする
-                let denominator = baseActual;
-                if (rowKey === 'support') {
-                    denominator = warrantyActual;
-                }
+                // 安心サポート3種は5年間保証獲得件数を母数とする
+                const denominator = row.dataset.denom === 'warranty' ? warrantyActual : baseActual;
 
                 let actualRate = 0;
                 if (denominator > 0) {
@@ -5129,17 +5271,18 @@
             const warrantyRate = data.table1.hard.actual > 0
                 ? (data.table1.warranty.actual / data.table1.hard.actual * 100).toFixed(0)
                 : 0;
-            // 安心サポートは5年間保証獲得件数を母数とする
-            const supportRate = data.table1.warranty.actual > 0
-                ? (data.table1.support.actual / data.table1.warranty.actual * 100).toFixed(0)
-                : 0;
             const usedRate = data.table2.used.actual > 0
                 ? (data.table2.usedSupport.actual / data.table2.used.actual * 100).toFixed(0)
                 : 0;
 
             document.getElementById('statWarrantyRate').textContent = warrantyRate + '%';
-            document.getElementById('statSupportRate').textContent = supportRate + '%';
             document.getElementById('statUsedRate').textContent = usedRate + '%';
+
+            // 安心サポートの添付率は3種合計。母数はこれまでどおり5年間保証の獲得件数
+            const supportRate = data.table1.warranty.actual > 0
+                ? (data.table1[SUPPORT_TOTAL_KEY].actual / data.table1.warranty.actual * 100).toFixed(0)
+                : 0;
+            document.getElementById('statSupportRate').textContent = supportRate + '%';
 
             // Update progress panel
             updateProgressPanel(data);
@@ -5155,12 +5298,14 @@
                 'green'
             );
 
-            // 安心サポート
+            // 安心サポート: 目標は3種で1つ。バーも1本で、色だけ実績件数の内訳で分かれる
+            const supportCounts = supportActualCounts(data);
             updateProgressItem(
                 'Support',
-                data.table1.support.actual,
-                data.table1.support.target,
-                'red'
+                data.table1[SUPPORT_TOTAL_KEY].actual,
+                data.table1[SUPPORT_TOTAL_KEY].target,
+                'red',
+                supportBarGradient(supportCounts)
             );
 
             // 中古まるサポ
@@ -5172,7 +5317,7 @@
             );
         }
 
-        function updateProgressItem(name, actual, target, color) {
+        function updateProgressItem(name, actual, target, color, gradient) {
             const statusEl = document.getElementById(`progress${name}`);
             const barEl = document.getElementById(`progressBar${name}`);
             const runnerEl = document.getElementById(`runner${name}`);
@@ -5187,6 +5332,10 @@
 
             // Update progress bar
             barEl.style.width = percentage + '%';
+            // 実績の内訳で色を塗り分ける場合だけ背景を上書きする（渡されなければクラスの色のまま）
+            if (gradient !== undefined) {
+                barEl.style.background = gradient || '';
+            }
 
             // Update character position and animation
             if (runnerEl) {
@@ -5240,11 +5389,13 @@
             const warrantyBudget = parseInt(document.getElementById('warrantyBudget').value) || 0;
             const warrantyActualAmount = parseInt(document.getElementById('warrantyActualAmount').value) || 0;
 
-            // 安心サポートの予算・実績を計算（件数 × 3,000円）
-            const supportTarget = data.table1.support.target || 0;
-            const supportActual = data.table1.support.actual || 0;
-            const supportBudget = supportTarget * 3000;
-            const supportActualAmount = supportActual * 3000;
+            // 安心サポート: 目標金額は共通の目標件数 × 3,000円。
+            // 実績金額だけ種類ごとの粗利（従来 3,000円 / Total10 4,000円 / Total30 5,000円）で積む
+            const supportBudget = (data.table1[SUPPORT_TOTAL_KEY].target || 0) * SUPPORT_BUDGET_UNIT_PRICE;
+            let supportActualAmount = 0;
+            SUPPORT_PLANS.forEach(plan => {
+                supportActualAmount += ((data.table1[plan.key] || {}).actual || 0) * plan.unitPrice;
+            });
 
             // 中古まるサポの予算・実績を計算（件数 × 4,000円）
             const usedTarget = data.table2.usedSupport.target || 0;
@@ -5305,7 +5456,11 @@
 
             // 内訳を更新
             document.getElementById('budgetWarrantyDetail').textContent = `5年保証: ${formatCurrency(warrantyActualAmount)}`;
-            document.getElementById('budgetSupportDetail').textContent = `安心サポ: ${formatCurrency(supportActualAmount)}`;
+            SUPPORT_PLANS.forEach(plan => {
+                const planAmount = ((data.table1[plan.key] || {}).actual || 0) * plan.unitPrice;
+                document.getElementById('budget' + plan.suffix + 'Detail').textContent =
+                    `${plan.shortName}: ${formatCurrency(planAmount)}`;
+            });
             document.getElementById('budgetUsedDetail').textContent = `中古サポ: ${formatCurrency(usedActualAmount)}`;
 
             // 残り金額を更新
@@ -5349,6 +5504,10 @@
             }
         }
 
+        // 保証ビューのグラフ軸ラベルと色。安心サポートは3種合計で1本
+        const WARRANTY_CHART_LABELS = ['5年間保証', '安心サポート', '中古まるサポ'];
+        const WARRANTY_CHART_COLORS = [brandColors.green, brandColors.red, brandColors.blue];
+
         // 100% line annotation config with clip to prevent overflow
         const annotation100Line = {
             type: 'line',
@@ -5377,11 +5536,11 @@
             achievementChart = new Chart(achievementCtx, {
                 type: 'bar',
                 data: {
-                    labels: ['5年間保証', '安心サポート', '中古まるサポ'],
+                    labels: WARRANTY_CHART_LABELS,
                     datasets: [{
                         label: '達成率',
                         data: [0, 0, 0],
-                        backgroundColor: [brandColors.green, brandColors.red, brandColors.blue],
+                        backgroundColor: WARRANTY_CHART_COLORS,
                         borderRadius: 6,
                         borderSkipped: false,
                         barThickness: 40
@@ -5433,12 +5592,12 @@
             comparisonChart = new Chart(comparisonCtx, {
                 type: 'bar',
                 data: {
-                    labels: ['5年間保証', '安心サポート', '中古まるサポ'],
+                    labels: WARRANTY_CHART_LABELS,
                     datasets: [
                         {
                             label: '実績率',
                             data: [0, 0, 0],
-                            backgroundColor: [brandColors.green, brandColors.red, brandColors.blue],
+                            backgroundColor: WARRANTY_CHART_COLORS,
                             borderRadius: 6,
                             borderSkipped: false,
                             barThickness: 28
@@ -5538,29 +5697,26 @@
             const data = getTableData();
 
             // Check achievement status for each item
-            const statuses = [
-                getItemAchievementStatus('warranty', data),
-                getItemAchievementStatus('support', data),
-                getItemAchievementStatus('usedSupport', data)
-            ];
+            // 安心サポートは3種合計で1つの目標を見るので、判定も1つ
+            const donutItems = ['warranty', SUPPORT_TOTAL_KEY, 'usedSupport'];
+            const statuses = donutItems.map(key => getItemAchievementStatus(key, data));
 
             const achievedCount = statuses.filter(s => s === 'achieved').length;
             const partialCount = statuses.filter(s => s === 'partial').length;
             const pendingCount = statuses.filter(s => s === 'pending').length;
 
-            // Update donut chart with 3 segments
+            // Update donut chart with 3 segments (達成 / 件数達成 / 未達成)
             if (overallDonutChart) {
                 overallDonutChart.data.datasets[0].data = [achievedCount, partialCount, pendingCount];
                 overallDonutChart.update();
             }
 
             // Update center value (完全達成のみカウント)
-            document.getElementById('donutValue').textContent = `${achievedCount}/3`;
+            document.getElementById('donutValue').textContent = `${achievedCount}/${statuses.length}`;
 
             // Update legend status
-            updateLegendStatus('legendWarranty', statuses[0]);
-            updateLegendStatus('legendSupport', statuses[1]);
-            updateLegendStatus('legendUsed', statuses[2]);
+            ['legendWarranty', 'legendSupport', 'legendUsed']
+                .forEach((id, i) => updateLegendStatus(id, statuses[i]));
         }
 
         // Check item achievement status: 'achieved', 'partial', or 'pending'
@@ -5569,8 +5725,8 @@
             if (itemKey === 'warranty') {
                 item = data.table1.warranty;
                 base = data.table1.hard.actual;
-            } else if (itemKey === 'support') {
-                item = data.table1.support;
+            } else if (itemKey === SUPPORT_TOTAL_KEY) {
+                item = data.table1[SUPPORT_TOTAL_KEY];
                 base = data.table1.warranty.actual; // 安心サポートは5年間保証を母数とする
             } else {
                 item = data.table2.usedSupport;
@@ -5625,24 +5781,17 @@
         function updateCharts() {
             const data = getTableData();
 
-            const achievementRates = [
-                data.table1.warranty.target > 0 ? (data.table1.warranty.actual / data.table1.warranty.target * 100) : 0,
-                data.table1.support.target > 0 ? (data.table1.support.actual / data.table1.support.target * 100) : 0,
-                data.table2.usedSupport.target > 0 ? (data.table2.usedSupport.actual / data.table2.usedSupport.target * 100) : 0
+            // グラフの並び: 5年間保証 / 安心サポート（3種合計） / 中古まるサポ
+            // 安心サポートの添付率は5年間保証獲得件数を母数とする
+            const chartRows = [
+                { item: data.table1.warranty, base: data.table1.hard.actual },
+                { item: data.table1[SUPPORT_TOTAL_KEY], base: data.table1.warranty.actual },
+                { item: data.table2.usedSupport, base: data.table2.used.actual }
             ];
 
-            const actualRates = [
-                data.table1.hard.actual > 0 ? (data.table1.warranty.actual / data.table1.hard.actual * 100) : 0,
-                // 安心サポートは5年間保証獲得件数を母数とする
-                data.table1.warranty.actual > 0 ? (data.table1.support.actual / data.table1.warranty.actual * 100) : 0,
-                data.table2.used.actual > 0 ? (data.table2.usedSupport.actual / data.table2.used.actual * 100) : 0
-            ];
-
-            const targetRates = [
-                parseFloat(data.table1.warranty.targetRate) || 0,
-                parseFloat(data.table1.support.targetRate) || 0,
-                parseFloat(data.table2.usedSupport.targetRate) || 0
-            ];
+            const achievementRates = chartRows.map(r => r.item.target > 0 ? (r.item.actual / r.item.target * 100) : 0);
+            const actualRates = chartRows.map(r => r.base > 0 ? (r.item.actual / r.base * 100) : 0);
+            const targetRates = chartRows.map(r => parseFloat(r.item.targetRate) || 0);
 
             // 達成率グラフのY軸を動的に調整
             const chartMax = calculateAchievementChartMax(achievementRates);
@@ -5666,7 +5815,11 @@
                 table1: {
                     hard: getRowData('table1', 'hard'),
                     warranty: getRowData('table1', 'warranty'),
-                    support: getRowData('table1', 'support')
+                    // 共通目標（目標件数・目標添付率）と3種合計の実績件数
+                    supportTotal: getRowData('table1', 'supportTotal'),
+                    support: getRowData('table1', 'support'),
+                    supportTotal10: getRowData('table1', 'supportTotal10'),
+                    supportTotal30: getRowData('table1', 'supportTotal30')
                 },
                 table2: {
                     used: getRowData('table2', 'used'),
@@ -5678,12 +5831,42 @@
         function getRowData(tableId, rowKey) {
             const table = document.getElementById(tableId);
             const row = table.querySelector(`tr[data-row="${rowKey}"]`);
+            if (!row) return { name: '', actual: 0, target: 0, targetRate: '' };
+
+            const field = name => row.querySelector(`input[data-field="${name}"]`);
+            const nameInput = field('name');
+            const actualInput = field('actual');
+            const targetInput = field('target');
+            const targetRateInput = field('targetRate');
+
+            // 目標を持たない行（内訳行やハード販売）は readonly のプレースホルダなので 0 / 空で返す
+            const hasTarget = targetInput && !targetInput.hasAttribute('readonly');
+            const hasTargetRate = targetRateInput && !targetRateInput.hasAttribute('readonly');
+
             return {
-                name: row.querySelector('input[data-field="name"]').value,
-                actual: parseInt(row.querySelector('input[data-field="actual"]').value) || 0,
-                target: parseInt(row.querySelector('input[data-field="target"]').value) || 0,
-                targetRate: row.querySelector('input[data-field="targetRate"]').value
+                name: nameInput ? nameInput.value : '',
+                actual: actualInput ? (parseInt(actualInput.value) || 0) : 0,
+                target: hasTarget ? (parseInt(targetInput.value) || 0) : 0,
+                targetRate: hasTargetRate ? targetRateInput.value : ''
             };
+        }
+
+        /**
+         * 安心サポート3種の復元。
+         * 旧データ（単一の support だけで supportTotal を持たない）は、件数を従来プランとして読み、
+         * その目標件数・目標添付率をそのまま3種共通の目標として引き継ぐ。
+         */
+        function applySupportRows(table1) {
+            if (!table1) return;
+
+            const legacy = table1.support || {};
+            const shared = table1.supportTotal ||
+                { target: legacy.target, targetRate: legacy.targetRate };
+
+            setRowData('table1', 'supportTotal', shared);
+            setRowData('table1', 'support', table1.support);
+            setRowData('table1', 'supportTotal10', table1.supportTotal10);
+            setRowData('table1', 'supportTotal30', table1.supportTotal30);
         }
 
         // Load data
@@ -5698,7 +5881,7 @@
 
                 setRowData('table1', 'hard', data.table1.hard);
                 setRowData('table1', 'warranty', data.table1.warranty);
-                setRowData('table1', 'support', data.table1.support);
+                applySupportRows(data.table1);
                 setRowData('table2', 'used', data.table2.used);
                 setRowData('table2', 'usedSupport', data.table2.usedSupport);
 
@@ -5722,7 +5905,8 @@
             const targetInput = row.querySelector('input[data-field="target"]');
             const targetRateInput = row.querySelector('input[data-field="targetRate"]');
 
-            if (nameInput) nameInput.value = data.name || '';
+            // 名前が readonly の行（安心サポートの親行・内訳行）は表示名を固定する
+            if (nameInput && !nameInput.hasAttribute('readonly')) nameInput.value = data.name || '';
             if (actualInput) actualInput.value = data.actual || 0;
             if (targetInput && !targetInput.hasAttribute('readonly')) targetInput.value = data.target || 0;
             if (targetRateInput && !targetRateInput.hasAttribute('readonly')) {
@@ -5843,7 +6027,7 @@
                 if (wData.table1) {
                     setRowData('table1', 'hard', wData.table1.hard);
                     setRowData('table1', 'warranty', wData.table1.warranty);
-                    setRowData('table1', 'support', wData.table1.support);
+                    applySupportRows(wData.table1);
                 }
                 if (wData.table2) {
                     setRowData('table2', 'used', wData.table2.used);
