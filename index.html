@@ -283,7 +283,7 @@
 
         .data-table th:first-child {
             border-radius: var(--radius-sm) 0 0 0;
-            /* 「└ Total10 4,000円」まで省略せず収まる幅 */
+            /* 「└ Total10 4,800円」まで省略せず収まる幅 */
             width: 30%;
         }
 
@@ -3954,7 +3954,7 @@
                                     <td class="achievement"><span class="achievement-icon"></span></td>
                                 </tr>
                                 <tr data-row="supportTotal10" data-child="supportTotal" class="sub-row" data-color="gold" data-denom="warranty">
-                                    <td><input type="text" value="└ Total10 4,000円" data-field="name" readonly /></td>
+                                    <td><input type="text" value="└ Total10 4,800円" data-field="name" readonly /></td>
                                     <td>
                                         <div class="cell-with-unit">
                                             <input type="number" value="0" data-field="actual" />
@@ -3967,7 +3967,7 @@
                                     <td class="achievement"><span class="achievement-icon"></span></td>
                                 </tr>
                                 <tr data-row="supportTotal30" data-child="supportTotal" class="sub-row" data-color="plum" data-denom="warranty">
-                                    <td><input type="text" value="└ Total30 5,000円" data-field="name" readonly /></td>
+                                    <td><input type="text" value="└ Total30 8,500円" data-field="name" readonly /></td>
                                     <td>
                                         <div class="cell-with-unit">
                                             <input type="number" value="0" data-field="actual" />
@@ -4837,8 +4837,8 @@
          */
         const SUPPORT_PLANS = [
             { key: 'support',        suffix: 'Support',    shortName: '安心サポ', unitPrice: 3000, barColor: '#C15F3C', barColorSoft: 'rgba(193, 95, 60, 0.25)' },
-            { key: 'supportTotal10', suffix: 'SupportT10', shortName: 'Total10',  unitPrice: 4000, barColor: '#C4A35A', barColorSoft: 'rgba(196, 163, 90, 0.25)' },
-            { key: 'supportTotal30', suffix: 'SupportT30', shortName: 'Total30',  unitPrice: 5000, barColor: '#8C4A5C', barColorSoft: 'rgba(140, 74, 92, 0.25)' }
+            { key: 'supportTotal10', suffix: 'SupportT10', shortName: 'Total10',  unitPrice: 4800, barColor: '#C4A35A', barColorSoft: 'rgba(196, 163, 90, 0.25)' },
+            { key: 'supportTotal30', suffix: 'SupportT30', shortName: 'Total30',  unitPrice: 8500, barColor: '#8C4A5C', barColorSoft: 'rgba(140, 74, 92, 0.25)' }
         ];
 
         // 3種をまとめて見る行のキー。目標件数・目標添付率・達成判定はこの行が持つ
@@ -5390,7 +5390,7 @@
             const warrantyActualAmount = parseInt(document.getElementById('warrantyActualAmount').value) || 0;
 
             // 安心サポート: 目標金額は共通の目標件数 × 3,000円。
-            // 実績金額だけ種類ごとの粗利（従来 3,000円 / Total10 4,000円 / Total30 5,000円）で積む
+            // 実績金額だけ種類ごとの粗利（従来 3,000円 / Total10 4,800円 / Total30 8,500円）で積む
             const supportBudget = (data.table1[SUPPORT_TOTAL_KEY].target || 0) * SUPPORT_BUDGET_UNIT_PRICE;
             let supportActualAmount = 0;
             SUPPORT_PLANS.forEach(plan => {
